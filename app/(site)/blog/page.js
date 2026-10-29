@@ -1,11 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { getPosts } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Blog',
-  description: 'Notes on web and mobile development, tools and lessons learned.',
-};
+export async function generateMetadata() {
+  return buildMeta({ path: '/blog', title: 'Blog', description: 'Notes on web and mobile development, tools and lessons learned.' });
+}
 
 const fmt = (d) =>
   d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';

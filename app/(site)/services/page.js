@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { BsArrowDownRight } from 'react-icons/bs';
 import { getServices } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Services',
-  description: 'Web development, mobile development, UI/UX design and SEO services.',
-};
+export async function generateMetadata() {
+  return buildMeta({ path: '/services', title: 'Services', description: 'Web development, mobile apps, Voice AI and automation, UI/UX design and SEO services from Niroshan.' });
+}
 
 const Services = async () => {
   const services = await getServices();

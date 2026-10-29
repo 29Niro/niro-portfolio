@@ -1,10 +1,10 @@
 import ProjectCard from '@/components/ProjectCard';
 import { getProjects } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Work',
-  description: 'Selected web and mobile projects by Niroshan.',
-};
+export async function generateMetadata() {
+  return buildMeta({ path: '/work', title: 'Work', description: 'Selected web and mobile projects by Niroshan: websites, platforms and apps.' });
+}
 
 const Work = async () => {
   const projects = await getProjects();

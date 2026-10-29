@@ -1,11 +1,11 @@
 import ContactForm from '@/components/ContactForm';
 import { getSettings, getServices } from '@/lib/content';
 import { FaPhoneAlt, FaEnvelope, FaMapMarkedAlt } from 'react-icons/fa';
+import { buildMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Contact',
-  description: 'Get in touch to discuss your web or mobile project.',
-};
+export async function generateMetadata() {
+  return buildMeta({ path: '/contact', title: 'Contact', description: 'Get in touch with Niroshan to discuss your web, mobile or Voice AI project.' });
+}
 
 const Contact = async ({ searchParams }) => {
   const [{ service }, settings, services] = await Promise.all([

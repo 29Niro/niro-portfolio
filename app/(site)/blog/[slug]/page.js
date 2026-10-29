@@ -4,20 +4,20 @@ import { notFound } from 'next/navigation';
 
 import PortableBody from '@/components/PortableBody';
 import { getPost, readingTime } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) return {};
-  return {
+  return buildMeta({
+    path: `/blog/${slug}`,
     title: post.title,
     description: post.excerpt,
-    openGraph: {
-      type: 'article',
-      publishedTime: post.publishedAt,
-      images: post.coverImage ? [post.coverImage] : undefined,
-    },
-  };
+    image: post.coverImage,
+    type: 'article',
+    publishedTime: post.publishedAt,
+  });
 }
 
 const PostPage = async ({ params }) => {

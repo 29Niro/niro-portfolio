@@ -2,6 +2,7 @@ import { JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Script from 'next/script';
 import { getSettings } from '@/lib/content';
+import { imageSize } from '@/lib/seo';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -20,14 +21,13 @@ export async function generateMetadata() {
     description: s.seoDescription,
     keywords:
       'Niroshan, software engineer, full-stack developer, web development, mobile app development, React, Next.js, Flutter, Tailwind CSS, Sri Lanka',
-    alternates: { canonical: '/' },
     openGraph: {
       type: 'website',
       url: SITE_URL,
       siteName: s.name,
       title: s.seoTitle,
       description: s.seoDescription,
-      images: [{ url: og, width: 1200, height: 630, alt: `${s.name} - ${s.role}` }],
+      images: [{ url: og, alt: `${s.name} - ${s.role}`, ...imageSize(og) }],
     },
     twitter: {
       card: 'summary_large_image',

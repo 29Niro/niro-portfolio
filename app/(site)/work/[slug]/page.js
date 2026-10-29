@@ -6,16 +6,18 @@ import { BsArrowUpRight, BsGithub } from 'react-icons/bs';
 import PortableBody from '@/components/PortableBody';
 import { Button } from '@/components/ui/button';
 import { getProject } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  return {
+  return buildMeta({
+    path: `/work/${slug}`,
     title: project.title,
     description: project.summary,
-    openGraph: project.image ? { images: [project.image] } : undefined,
-  };
+    image: project.image,
+  });
 }
 
 const ProjectPage = async ({ params }) => {

@@ -1,10 +1,10 @@
 import ResumeTabs from '@/components/ResumeTabs';
 import { getSettings, getExperience, getEducation, getSkills } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Resume',
-  description: 'Experience, education, skills and background of Niroshan.',
-};
+export async function generateMetadata() {
+  return buildMeta({ path: '/resume', title: 'Resume', description: 'Experience, education, skills and background of Niroshan Pushparaj, full-stack software engineer.' });
+}
 
 const Resume = async () => {
   const [settings, experience, education, skills] = await Promise.all([

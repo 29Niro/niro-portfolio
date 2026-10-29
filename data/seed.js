@@ -43,9 +43,9 @@ export const siteSettings = {
     'I hold a B.Sc. (Hons) in Software Engineering from the University of Kelaniya (GPA 3.38 / 4.00), where I built a strong foundation in software engineering principles, full-stack development, mobile applications, and cloud-based solutions that I apply in my professional projects.',
   skillsIntro:
     'I have experience working with a variety of modern technologies across mobile, web, backend, cloud, and automation. Here are some of the key skills I bring to the table:',
-  seoTitle: 'Niroshan Pushparaj | Full-Stack Software Engineer | Next.js, Java, Flutter',
+  seoTitle: 'Niroshan Pushparaj | Full-Stack Software Engineer',
   seoDescription:
-    'Niroshan Pushparaj is a full-stack software engineer (3 years) building scalable web, mobile and Voice AI products with React, Next.js, Node.js, Flutter, Java and Spring Boot.',
+    "Full-stack software engineer with 3 years' experience building web, mobile and Voice AI products with React, Next.js, Node.js, Flutter and Spring Boot.",
   ogImage: '/assets/og-image.png',
 };
 

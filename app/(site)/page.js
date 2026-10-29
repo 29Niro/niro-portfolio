@@ -10,6 +10,11 @@ import RotatingText from '@/components/RotatingText';
 import ProjectCard from '@/components/ProjectCard';
 import SkillIcon from '@/components/SkillIcon';
 import { getSettings, getProjects, getSkills } from '@/lib/content';
+import { buildMeta } from '@/lib/seo';
+
+export async function generateMetadata() {
+  return buildMeta({ path: '/' });
+}
 
 const Home = async () => {
   const [s, projects, skills] = await Promise.all([
