@@ -8,6 +8,7 @@ export const siteSettings = {
   heroIntro:
     "I'm a full-stack software engineer based in Sri Lanka with 3 years of experience. I build scalable web and mobile products, from healthcare platforms to Voice AI SaaS, with React, Next.js, Node.js, Flutter and a growing Java and Spring Boot backend focus.",
   availability: 'Available for freelance work',
+  snowEffect: 'auto', // 'auto' (1 Dec - 6 Jan) | 'on' | 'off'
   profileImage: '/assets/profile.png',
   cv: '/assets/NIROSHAN_PUSHPARAJ.pdf',
   stats: [

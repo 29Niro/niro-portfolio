@@ -10,6 +10,20 @@ export default defineType({
     defineField({ name: 'rotatingRoles', title: 'Rotating roles (hero)', type: 'array', of: [{ type: 'string' }] }),
     defineField({ name: 'heroIntro', title: 'Hero intro', type: 'text', rows: 4 }),
     defineField({ name: 'availability', title: 'Availability badge text', type: 'string', description: 'Leave empty to hide the badge' }),
+    defineField({
+      name: 'snowEffect',
+      title: 'Snow effect',
+      type: 'string',
+      initialValue: 'auto',
+      options: {
+        list: [
+          { title: 'Seasonal (1 Dec - 6 Jan)', value: 'auto' },
+          { title: 'Always on', value: 'on' },
+          { title: 'Off', value: 'off' },
+        ],
+        layout: 'radio',
+      },
+    }),
     defineField({ name: 'profileImage', title: 'Profile image', type: 'image', options: { hotspot: true } }),
     defineField({ name: 'cv', title: 'CV (PDF)', type: 'file' }),
     defineField({
